@@ -597,3 +597,9 @@ INSERT INTO texture VALUES ("~-J", "mg08tt", 2078657, 21922, -838251093, 5915420
 INSERT INTO texture VALUES ("~E|", "8ny3oy", 1152962, 116460, 680033847, -1182514421);
 INSERT INTO texture VALUES ("~K4", "kg5nh3", 0, 118557, -1658853258, -1296895851);
 INSERT INTO texture VALUES ("~^n", "52npq3", 1411193, 191996, -1711636764, -325043135);
+
+-- Remove unused pre-rendered MV movie packages (replaced by realtime MVs in 002.masterdata.db.sql)
+DELETE FROM m_movie WHERE pack_name IN (SELECT pack_name FROM m_asset_package_mapping WHERE package_key LIKE 'live_movie:%');
+DELETE FROM m_asset_pack WHERE pack_name IN (SELECT pack_name FROM m_asset_package_mapping WHERE package_key LIKE 'live_movie:%');
+DELETE FROM m_asset_package_mapping WHERE package_key LIKE 'live_movie:%';
+DELETE FROM m_asset_package WHERE package_key LIKE 'live_movie:%';

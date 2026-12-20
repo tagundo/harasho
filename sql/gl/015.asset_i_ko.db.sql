@@ -700,3 +700,9 @@ INSERT INTO texture VALUES ("~-J", "mbllqo", 1776139, 21922, 175297212, 13204726
 INSERT INTO texture VALUES ("~E|", "np05vj", 1162317, 116460, -1039630381, -1130646972);
 INSERT INTO texture VALUES ("~K4", "4vbwnr", 0, 111651, -690127265, 1681574647);
 INSERT INTO texture VALUES ("~^n", "fft5fy", 1409378, 191996, 774306365, 301426894);
+
+-- Remove unused pre-rendered MV movie packages (replaced by realtime MVs in 002.masterdata.db.sql)
+DELETE FROM m_movie WHERE pack_name IN (SELECT pack_name FROM m_asset_package_mapping WHERE package_key LIKE 'live_movie:%');
+DELETE FROM m_asset_pack WHERE pack_name IN (SELECT pack_name FROM m_asset_package_mapping WHERE package_key LIKE 'live_movie:%');
+DELETE FROM m_asset_package_mapping WHERE package_key LIKE 'live_movie:%';
+DELETE FROM m_asset_package WHERE package_key LIKE 'live_movie:%';
